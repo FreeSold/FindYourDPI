@@ -50,6 +50,29 @@ Windows 版在训练窗口处于前台时通过 ClipCursor 把光标约束在准
 
 在 Windows 上先运行 tests\build-browser-check.cmd，再用 Node.js 运行 node tests/smoke.cjs --desktop-lock。测试会短暂激活单独的 Chrome 窗口、模拟移动和按住左键拖动，检查系统光标是否越过显示器、右侧测试浮窗是否收到点击，以及练习和训练是否保留焦点。测试期间请让鼠标保持静止。
 
+## 待办清单
+
+下次开发先体验 FindMyDPI 和 SensCurve，重点记录它们如何选择下一轮档位、判断何时结束测试，以及向玩家解释推荐结果。设计时保留本项目的核心流程，固定游戏和游戏内灵敏度，由玩家手动切换硬件 DPI。
+
+### 优先体验的网页工具
+
+- [ ] [FindMyDPI](https://findmydpi.com/en/) — 完成一次短测，记录热身、档位比较和结果汇总流程，参考它的单页 PDF 报告。
+- [ ] [SensCurve](https://senscurve.com/) — 研究盲测、重复训练和误差范围。考虑到玩家需要手动切换 DPI，评估能否在一组训练结束前隐藏成绩排名，减少上一轮结果对判断的影响。
+- [ ] [PSA Method](https://www.psamethod.com/aim-trainer/) — 体验高低两档对比，研究如何结合训练成绩和玩家手感逐步缩小 DPI 搜索范围。
+
+### 其他参考工具
+
+- [ ] [3D Aim Trainer](https://www.3daimtrainer.com/) — 对比甩枪、跟枪、微调和目标切换任务，选出适合比较不同 DPI 的训练模式。
+- [ ] [Mouse Sensitivity](https://www.mouse-sensitivity.com/) — 用相同游戏参数核对转身距离换算，检查不同游戏的默认旋转系数。
+- [ ] [Keychron Launcher](https://launcher.keychron.com/) — 参考硬件 DPI 档位和步长的设置界面，评估如何引导不同品牌的用户找到自己的驱动设置页。
+
+### 项目改进
+
+- [ ] **分析瞄准偏差**。记录每个目标首次甩枪的落点，统计越过目标和未到达目标的比例，给玩家判断 DPI 增减方向提供依据。
+- [ ] **改进下一轮推荐**。综合命中率、速度和玩家手感选择下一档。找到高分区间后逐步减小调整幅度，遵守鼠标支持的最小步长。
+- [ ] **评估稳定性和预测可信度**。比较同一 DPI 多轮成绩的波动。若档位间分差小于复测波动，提示复测并显示候选范围。
+- [ ] **完善训练报告**。绘制 DPI 与得分的关系曲线，分别标注实测最高分和预测值，支持导出逐轮记录及 PDF 汇总。
+
 ## 参考
 
 - [MDN Pointer Lock API](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_Lock_API)
