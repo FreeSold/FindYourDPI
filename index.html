@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10151b">
+  <title>角度实验室 · DPI 预测</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8m0-5v5h5m4-2v6l4 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 2v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-target"/></svg></span><div><strong>角度实验室</strong><small>ANGLE LAB</small></div></div>
+      <div class="nav-caption">工作空间</div>
+      <nav aria-label="主导航">
+        <button class="nav-item active" id="nav-work" type="button" aria-label="测试工作台" aria-current="page"><svg class="icon"><use href="#i-grid"/></svg><span>测试工作台</span></button>
+        <button class="nav-item" id="nav-history" type="button" aria-label="历史记录"><svg class="icon"><use href="#i-history"/></svg><span>历史记录</span></button>
+        <button class="nav-item" id="nav-guide" type="button" aria-label="使用说明"><svg class="icon"><use href="#i-book"/></svg><span>使用说明</span></button>
+      </nav>
+      <div class="side-bottom"><span class="side-dot"></span><div>本地运行<small>训练数据保存在当前浏览器</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="crumb"><span>工作空间</span><span class="slash">/</span><b id="crumb-current">测试工作台</b></div><div class="local-pill"><span></span><b id="mode-name">浏览器模式</b></div></header>
+      <div class="content">
+        <section id="work-view">
+          <div class="intro"><div class="eyebrow"><span class="eyebrow-line"></span> FPS 训练工具</div><h1>DPI 测试工作台</h1><p>固定游戏设置，手动调整鼠标 DPI，根据训练数据预测适合你的档位。</p></div>
+          <div class="workspace">
+            <div class="primary-column">
+              <section class="panel arena-panel" aria-labelledby="arena-title">
+                <div class="panel-head"><div><div class="section-kicker">AIM TRAINING</div><h2 id="arena-title">目标训练场</h2></div><span class="status" id="status"><i></i><span>准备训练</span></span></div>
+                <div class="arena" id="arena">
+                  <canvas id="field" tabindex="-1" aria-label="鼠标目标训练场"></canvas>
+                  <div class="arena-top"><span><i></i> 训练场</span><span id="turn-angle" hidden>水平转角 0°</span><span>90° FOV</span></div>
+                  <div class="clutch-overlay" id="clutch-overlay" hidden><b>鼠标归位中</b><span>松开空格继续</span></div>
+                  <div class="arena-hint" id="arena-hint">开始训练后移动鼠标瞄准</div>
+                </div>
+                <div class="metrics" aria-live="polite">
+                  <div><small>训练轮次</small><strong id="metric-round">0</strong></div>
+                  <div><small>命中目标</small><strong id="metric-hits">0</strong></div>
+                  <div><small>命中率</small><strong id="metric-accuracy">—</strong></div>
+                </div>
+                <div class="arena-actions"><div class="action-note" id="action-note">确认驱动中的 DPI 后开始训练。</div><button class="secondary" type="button" id="preview-action">自由练习</button><button class="primary" type="button" id="main-action"><svg class="icon"><use href="#i-mouse"/></svg><span>开始本轮训练</span><svg class="icon arrow"><use href="#i-arrow"/></svg></button></div>
+                <div class="notice" id="notice" role="status" hidden></div>
+              </section>
+              <section class="panel results-panel" id="results-panel" aria-labelledby="results-title"></section>
+            </div>
+            <aside class="panel settings" aria-labelledby="settings-title">
+              <div class="settings-heading"><div class="section-kicker">QUICK START</div><h2 id="settings-title">训练向导</h2></div>
+              <form id="settings-form">
+                <h3 class="guide-step"><b>1</b>打开鼠标 DPI 设置页</h3>
+                <p class="guide-help">在鼠标品牌的驱动或配置网页中找到 DPI 设置，保持页面打开，方便每轮调整。</p>
+                <label class="guide-step" for="dpi"><b>2</b>填入当前 DPI</label>
+                <div class="input-unit"><input id="dpi" type="number" min="50" max="64000" step="1" value="800" required><span>DPI</span></div>
+                <p class="guide-help">与驱动中的实际值保持一致。这里仅记录档位。</p>
+                <label class="guide-step" for="dpi-step"><b>3</b>设置预测精度</label>
+                <select id="dpi-step"><option value="50">50 DPI</option><option value="100" selected>100 DPI</option><option value="200">200 DPI</option><option value="400">400 DPI</option></select>
+                <p class="guide-help">决定每轮结束后建议加减多少 DPI。数值越小，调整越细。请选择鼠标支持的幅度。</p>
+                <p id="step-example" class="guide-help"></p>
+                <h3 class="guide-step"><b>4</b>确认游戏设置，开始训练</h3>
+                <label class="field-label" for="game">固定游戏</label>
+                <select id="game"><option value="cs2">Counter-Strike 2</option><option value="valorant">VALORANT</option><option value="apex">Apex Legends</option><option value="custom">自定义游戏</option></select>
+                <div id="custom-yaw-wrap" hidden><label class="field-label" for="custom-yaw">水平旋转系数</label><input id="custom-yaw" type="number" min="0.000001" max="10" step="any" value="0.022"><small class="field-help">灵敏度为 1 时，每个计数对应的角度。</small></div>
+                <label class="field-label" for="sensitivity">固定游戏灵敏度</label><div class="input-unit"><input id="sensitivity" type="number" min="0.001" max="100" step="any" value="1" required><span>游戏内</span></div>
+                <small class="field-help" id="fixed-help">完成首轮后锁定游戏和灵敏度。</small>
+                <button id="guide-start" class="primary" type="button">开始训练</button>
+              </form>
+              <div class="derived"><div><small>本轮 eDPI</small><strong id="edpi">800</strong></div><div><small>转身距离</small><strong id="cm360">51.95 <em>cm / 360°</em></strong></div></div>
+              <p class="settings-foot" id="input-info">网页使用标准指针锁定，系统鼠标速度和加速可能影响手感。比较不同 DPI 时请保持系统设置一致。</p>
+            </aside>
+          </div>
+        </section>
+        <section id="history-view" hidden><div class="intro"><div class="eyebrow"><span class="eyebrow-line"></span> 本地数据</div><h1>历史记录</h1><p>查看已保存的训练组和 DPI 预测。</p></div><div class="panel history-panel" id="history-list"></div></section>
+      </div>
+    </main>
+  </div>
+  <dialog id="round-summary" aria-labelledby="summary-title">
+    <div class="dialog-head"><h2 id="summary-title">本轮汇总</h2><button class="icon-button" id="close-summary" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div id="summary-data"></div>
+    <div class="result-actions"><button class="secondary" id="view-results">查看全部成绩</button><button class="primary" id="prepare-next">准备下一轮</button></div>
+  </dialog>
+  <dialog id="guide-dialog"><div class="dialog-head"><h2>使用说明</h2><button class="icon-button" id="close-guide" type="button" aria-label="关闭"><svg class="icon"><use href="#i-close"/></svg></button></div><div class="dialog-body">
+    <p><b>1. 打开鼠标设置。</b> 在鼠标驱动或品牌配置网页中找到 DPI 页面。</p>
+    <p><b>2. 填入当前 DPI。</b> 按驱动显示的档位填写，网页不会修改硬件设置。</p>
+    <p><b>3. 设置预测精度。</b> 选择每轮建议增减的幅度。例如当前 800 DPI、精度 100 DPI，可试 700 或 900 DPI。</p>
+    <p><b>4. 开始训练。</b> 确认游戏和灵敏度，用中心准星瞄准并点击。每轮最多 30 秒或命中 12 个目标。</p>
+    <p><b>退出与暂停。</b> 按 Esc 释放鼠标并退出本轮。按住空格可暂停视角和计时，松开继续。</p>
+    <p><b>训练结束后</b>，汇总弹窗会推荐下一轮档位。至少两个档位各累计命中 3 个目标后显示本组预测值。</p>
+    <p class="muted">多屏训练请双击「启动训练.cmd」。Windows 版使用独立的本地记录，退出训练时自动释放系统光标。</p>
+  </div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
